@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useNavigate } from 'react-router-dom'
 import { getSessions, getPlannedWorkouts, savePlannedWorkout, deletePlannedWorkout, deleteSession } from '../db'
 import { nanoid } from '../utils/nanoid'
+import { JournalHeader, JournalEmpty } from '../components/JournalHeader'
 import { FOG_PROGRAMS, flattenFogProgram } from '../data/fogPrograms'
 import type { Session, TrackingType, PlannedWorkout } from '../types'
 
@@ -50,7 +51,7 @@ function SegmentedControl({ value, onChange }: { value: View; onChange: (v: View
     { label: 'Records',  value: 'records' },
   ]
   return (
-    <div className="flex bg-elevated rounded-card p-1 gap-1">
+    <div className="history-tabs flex bg-elevated rounded-card p-1 gap-1">
       {opts.map(o => (
         <button
           key={o.value}
@@ -83,7 +84,7 @@ function CalendarView({ sessions, navigate: navigateTo }: { sessions: Session[];
   const today = toYMD(new Date())
   const navigate = useNavigate()
   const [viewDate, setViewDate] = useState(() => { const d = new Date(); return { year: d.getFullYear(), month: d.getMonth() } })
-  const [selected, setSelected] = useState<string | null>(null)
+  const [selected, setSelected] = useState<string | null>(today)
   const planned = useLiveQuery(() => getPlannedWorkouts(), []) ?? []
   const [planTitle, setPlanTitle] = useState('')
   const [planning, setPlanning] = useState(false)
@@ -130,8 +131,8 @@ function CalendarView({ sessions, navigate: navigateTo }: { sessions: Session[];
   }
 
   return (
-    <div className="space-y-4">
-      <div className="bg-surface border border-line rounded-panel overflow-hidden">
+    <div className="calendar-layout">
+      <div className="calendar-month bg-surface border border-line rounded-panel overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b border-line">
           <button onClick={() => setViewDate(v => { const d = new Date(v.year, v.month - 1, 1); return { year: d.getFullYear(), month: d.getMonth() } })}
             className="w-8 h-8 flex items-center justify-center text-faint hover:text-ink hover:bg-elevated rounded-card transition-colors text-lg">‹</button>
@@ -206,7 +207,7 @@ function CalendarView({ sessions, navigate: navigateTo }: { sessions: Session[];
       </div>
 
       {selected && (
-        <div className="space-y-3">
+        <div className="calendar-agenda space-y-3">
           <p className="text-xs font-bold font-body text-faint uppercase tracking-wider">
             {new Date(selected + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}
           </p>
@@ -571,17 +572,17 @@ export function History() {
   }
 
   return (
-    <div className="px-4 py-6 max-w-lg mx-auto space-y-4">
-      <h1 className="font-display text-[26px] font-bold text-ink">Calendar</h1>
+    <div className="history-page px-[18px] pt-safe space-y-4">
+      <JournalHeader eyebrow="MAKE ROOM FOR YOURSELF" title="Your calendar" description="A little planning. A steady rhythm. See where you’ve been and what’s next." action={<button className="journal-header-action" onClick={() => navigate('/recent')}>Training journal ↗</button>} />
 
       <SegmentedControl value={view} onChange={setView} />
 
       {view === 'calendar' && <CalendarView sessions={sessions} navigate={id => navigate(`/session/${id}`)} />}
       {view === 'feed'     && (sessions.length === 0
-        ? <p className="text-center text-faint text-sm py-16">No sessions logged yet.</p>
+        ? <JournalEmpty title="A fresh page" description="Your completed sessions will build a story here." action={<button onClick={() => navigate('/classes')}>Explore classes ↗</button>} />
         : <FeedView sessions={sessions} navigate={id => navigate(`/session/${id}`)} />)}
       {view === 'records'  && (sessions.length === 0
-        ? <p className="text-center text-faint text-sm py-16">No records yet.</p>
+        ? <JournalEmpty title="Your next personal best is ahead" description="Log your training to keep track of your strongest sets." />
         : <RecordsView sessions={sessions} />)}
     </div>
   )

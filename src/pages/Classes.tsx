@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { InfoPanel } from '../components/InfoPanel'
+import { JournalHeader, JournalEmpty } from '../components/JournalHeader'
 import { usePreferences } from '../hooks/usePreferences'
 import { resetFogProgram } from '../db'
 import { loadDraft } from '../utils/draft'
@@ -297,10 +298,15 @@ function CompactProgramCard({
   const done = sessionIndex >= total
 
   return (
-    <div className="bg-surface border border-line rounded-panel px-4 py-3.5 mb-3 flex items-center justify-between gap-3">
+    <div className="program-catalog-card bg-surface border border-line rounded-panel px-4 py-3.5 mb-3 flex items-center justify-between gap-3">
       <button onClick={onOpenInfo} className="min-w-0 text-left">
+        <span className="program-card-symbol" aria-hidden="true">↗</span>
+        <span className="journal-eyebrow">GUIDED BODYWEIGHT TRAINING</span>
         <p className="text-[14px] font-semibold font-display text-ink truncate">{program.name}</p>
+        <p className="program-subtitle">{program.subtitle}</p>
         <p className="text-[11.5px] text-faint font-mono mt-0.5">{done ? `${total}/${total} ✓` : `${sessionIndex}/${total}`}</p>
+        <div className="program-progress-track"><div style={{ width: `${Math.min(sessionIndex / total, 1) * 100}%` }} /></div>
+        <span className="program-metadata">{total} sessions · {program.blocks[0]?.sessionsPerWeek} days / week to start</span>
       </button>
       <button
         onClick={blocked ? undefined : onStart}
@@ -352,15 +358,10 @@ export function Classes() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-bg px-[18px] pt-safe">
-      <div className="pt-[26px] pb-5 flex items-start justify-between">
-        <div><p className="journal-eyebrow mb-2">STRUCTURE FOR YOUR NEXT STEP</p><h1 className="font-display font-bold text-[26px] text-ink -tracking-wide">Classes</h1><p className="text-sm text-muted mt-2">Follow a plan. Find your momentum.</p></div>
-        <button onClick={() => setShowMethods(true)} className="text-[13px] font-semibold text-klass">
-          ? Methods
-        </button>
-      </div>
+    <div className="classes-page flex flex-col min-h-screen bg-bg px-[18px] pt-safe">
+      <JournalHeader eyebrow="STRUCTURE FOR YOUR NEXT STEP" title="Find your momentum" description="Guided programs that take the guesswork out of showing up." action={<button onClick={() => setShowMethods(true)} className="journal-header-action">Training methods ↗</button>} />
 
-      <div className="flex bg-elevated rounded-card p-1 gap-1 mb-4">
+      <div className="classes-tabs flex bg-elevated rounded-card p-1 gap-1 mb-4">
         <button
           onClick={() => setTab('mine')}
           className={`flex-1 py-1.5 rounded-control text-[13px] font-semibold transition-colors ${tab === 'mine' ? 'bg-surface text-ink' : 'text-muted'}`}
@@ -377,7 +378,7 @@ export function Classes() {
 
       {tab === 'mine' && (
         activeProgram ? (
-          <>
+          <div className="active-program-layout">
             <ActiveProgramCard
               program={activeProgram}
               sessionIndex={getIndex(activeProgram.id)}
@@ -387,19 +388,13 @@ export function Classes() {
               hasDraft={activeDraftProgramId === activeProgram.id}
             />
             <ProgramArc program={activeProgram} sessionIndex={getIndex(activeProgram.id)} />
-          </>
-        ) : (
-          <div className="bg-surface border border-line rounded-panel px-[18px] py-6 text-center mb-4">
-            <p className="text-[15px] font-semibold font-display text-ink mb-1">No program yet</p>
-            <p className="text-[13px] text-muted mb-4">Pick one from All Programs to get started.</p>
-            <button onClick={() => setTab('all')} className="w-full h-11 rounded-card bg-brand text-brand-ink font-bold text-[13.5px]">
-              Browse programs
-            </button>
           </div>
+        ) : (
+          <JournalEmpty title="Find a plan that fits" description="Choose a guided program and take it one session at a time." action={<button onClick={() => setTab('all')}>Browse programs ↗</button>} />
         )
       )}
 
-      {tab === 'all' && FOG_PROGRAMS.map(program => (
+      {tab === 'all' && <div className="program-catalog">{FOG_PROGRAMS.map(program => (
         <CompactProgramCard
           key={program.id}
           program={program}
@@ -409,7 +404,7 @@ export function Classes() {
           blocked={activeDraftProgramId !== null && activeDraftProgramId !== program.id}
           hasDraft={activeDraftProgramId === program.id}
         />
-      ))}
+      ))}</div>}
 
       <div className="h-8" />
 

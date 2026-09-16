@@ -2,6 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getSessions, getBodyweightEntries, saveBodyweight } from '../db'
 import { usePreferences } from '../hooks/usePreferences'
+import { JournalHeader, JournalEmpty } from '../components/JournalHeader'
 import type { Session, BodyweightEntry, WeightUnit } from '../types'
 
 const LBS = 2.20462
@@ -83,7 +84,7 @@ function getStreak(sessions: Session[]) {
 
 function Card({ title, children }: { title?: string; children: React.ReactNode }) {
   return (
-    <div className="bg-surface border border-line rounded-panel px-4 py-4">
+    <div className="stats-card bg-surface border border-line rounded-panel px-4 py-4">
       {title && <p className="text-[11px] font-bold font-body text-faint uppercase tracking-wider mb-4">{title}</p>}
       {children}
     </div>
@@ -261,7 +262,7 @@ function BodyweightCard({ unit }: { unit: WeightUnit }) {
 
 function StatTile({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="bg-surface border border-line rounded-card px-3 py-3 text-center">
+    <div className="stat-tile bg-surface border border-line rounded-card px-3 py-3 text-center">
       <p className="text-xl font-bold font-mono text-ink leading-tight">{value}</p>
       <p className="text-[11px] text-faint mt-0.5">{label}</p>
     </div>
@@ -298,22 +299,16 @@ export function Statistics() {
   }
 
   return (
-    <div className="bg-bg px-[18px] pt-safe">
-      <div className="pt-[26px] pb-5 flex items-start justify-between">
-        <h1 className="font-display text-[26px] font-bold text-ink -tracking-wide">Stats</h1>
-        <button onClick={() => navigate('/library')} className="text-[13px] font-semibold text-brand mt-1">Library ›</button>
-      </div>
+    <div className="statistics-page bg-bg px-[18px] pt-safe">
+      <JournalHeader eyebrow="SMALL EFFORTS. LASTING RESULTS." title="Your progress" description="A closer look at the work that’s making you stronger." action={<button className="journal-header-action" onClick={() => navigate('/library')}>Exercise library ↗</button>} />
 
-      <div className="space-y-4 pb-8">
+      <div className="stats-layout pb-8">
         {sessions.length === 0 ? (
-          <Card>
-            <p className="text-[15px] font-semibold text-ink mb-1">No training yet</p>
-            <p className="text-sm text-muted">Log a session and your volume, streaks and records show up here.</p>
-          </Card>
+          <JournalEmpty title="Progress starts with showing up" description="Log a session to see your volume, streaks and personal records here." action={<button onClick={() => navigate('/classes')}>Find a class ↗</button>} />
         ) : (
           <>
             {/* Lifetime tiles */}
-            <div className="grid grid-cols-4 gap-2">
+            <div className="stats-totals grid grid-cols-2 sm:grid-cols-4 gap-3">
               <StatTile label="Sessions" value={sessions.length} />
               <StatTile label="Sets" value={totalSets} />
               <StatTile label="Volume" value={totalVol > 0 ? `${(totalVol / 1000).toFixed(1)}t` : '—'} />
@@ -321,7 +316,7 @@ export function Statistics() {
             </div>
 
             {/* Streak */}
-            <div className="bg-surface border border-line rounded-panel px-4 py-4 flex items-center justify-around">
+            <div className="streak-panel bg-surface border border-line rounded-panel px-4 py-4 flex items-center justify-around">
               {[
                 { v: streak.current, l: 'day streak' },
                 { v: streak.best, l: 'best streak' },

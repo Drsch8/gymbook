@@ -2,6 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Interior journal pages share a hierarchy, but keep their own useful layouts. */
+.journal-page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 28px 0 32px; }
+.journal-page-header h1 { margin: 12px 0; }
+.journal-page-description { color: var(--c-muted); font-size: 13px; line-height: 1.8; max-width: 480px; }
+.journal-header-action { flex-shrink: 0; margin-top: 28px; border: 1px solid var(--c-line); border-radius: 10px; padding: 11px 15px; font-size: 11px; font-weight: 700; color: var(--c-muted); }
+.journal-empty { grid-column: 1 / -1; border: 1px solid var(--c-line); background: var(--c-surface); border-radius: 20px; padding: 40px; text-align: center; }
+.empty-symbol { display: inline-flex; width: 54px; height: 54px; align-items: center; justify-content: center; border-radius: 18px; background: var(--c-elevated); font-size: 28px; margin-bottom: 20px; }
+.journal-empty h2 { font-size: 23px; font-weight: 700; letter-spacing: -.7px; }
+.journal-empty p { font-size: 13px; line-height: 1.8; color: var(--c-muted); max-width: 360px; margin: 12px auto 0; }
+.journal-empty button, .journal-empty a { display: inline-block; margin-top: 24px; background: var(--c-ink); color: var(--c-bg); padding: 13px 22px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+.journal-shell .history-tabs, .journal-shell .classes-tabs { width: fit-content; min-width: 300px; padding: 5px; margin-bottom: 26px; border: 1px solid var(--c-line); }
+.history-tabs button, .classes-tabs button { min-height: 38px; padding: 8px 20px; }
+.calendar-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; gap: 24px; }
+.calendar-layout > .calendar-agenda { margin-top: 0; }
+.calendar-month > div:first-child { padding: 22px 16px; }
+.calendar-month > div:first-child > span { font-size: 18px; font-weight: 700; }
+.calendar-month .grid-cols-7 button { min-height: 48px; width: 100%; border-radius: 12px; }
+.calendar-agenda { padding: 22px; background: var(--c-elevated); border-radius: 20px; }
+.history-page { padding-bottom: 32px; }
+.stats-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.stats-totals, .streak-panel { grid-column: 1 / -1; }
+.journal-shell .stat-tile { text-align: left; padding: 24px 20px; border-radius: 18px; }
+.stat-tile > p:first-child { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 800; letter-spacing: -1.5px; }
+.stat-tile > p:last-child { margin-top: 10px; font-size: 12px; }
+.journal-shell .stats-totals .stat-tile:first-child { background: var(--c-ink); color: var(--c-bg); }
+.stats-totals .stat-tile:first-child p { color: inherit; }
+.journal-shell .streak-panel { padding: 25px 16px; background: var(--c-elevated); }
+.journal-shell .stats-card { padding: 26px; min-width: 0; }
+.stats-card > p:first-child { color: var(--c-muted); font-size: 10px; letter-spacing: 1.3px; margin-bottom: 28px; }
+.settings-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.settings-group { margin-bottom: 0; min-width: 0; }
+.settings-group > p { font-size: 10px; letter-spacing: 1.5px; margin-bottom: 14px; }
+.settings-group > div > div { padding: 22px; }
+.settings-group:last-child { grid-column: 1 / -1; }
+.settings-group button[role='switch'] { min-height: 24px; }
+.journal-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.journal-filters button { border: 1px solid var(--c-line); border-radius: 999px; padding: 9px 16px; font-size: 11px; font-weight: 600; }
+.journal-filters button[aria-pressed='true'] { background: var(--c-ink); color: var(--c-bg); border-color: var(--c-ink); }
+.journal-result-count { font-size: 11px; color: var(--c-faint); padding-bottom: 20px; border-bottom: 1px solid var(--c-line); margin-bottom: 26px; }
+.library-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 26px 20px; }
+.library-group-heading { display: flex; justify-content: space-between; align-items: baseline; margin: 0 3px 12px; }
+.library-group-heading h2 { font-size: 18px; font-weight: 700; letter-spacing: -.5px; }
+.library-group-heading span { color: var(--c-faint); font-size: 10px; }
+.library-grid button { min-height: 76px; }
+.exercise-monogram { display: flex; width: 36px; height: 36px; flex-shrink: 0; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; border-radius: 10px; background: var(--c-elevated); color: var(--c-muted); }
+.recent-list { display: grid; gap: 14px; }
+.recent-list > div > div { padding: 24px; align-items: center; gap: 20px; }
+.session-date { background: var(--c-elevated); border-radius: 12px; width: 58px; min-width: 58px; padding: 10px 4px; text-align: center; }
+.session-date span { text-transform: uppercase; font-size: 9px; letter-spacing: 1px; color: var(--c-muted); }
+.session-date strong { display: block; font-size: 24px; line-height: 1.1; }
+.recent-list button { border: 1px solid var(--c-line); border-radius: 10px; padding: 10px; }
+.program-catalog { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.journal-shell .program-catalog-card { display: flex; flex-direction: column; align-items: stretch; padding: 26px; margin: 0; }
+.program-card-symbol { display: flex; align-items: center; justify-content: center; background: var(--c-elevated); width: 50px; height: 50px; border-radius: 16px; font-size: 26px; margin-bottom: 28px; }
+.program-catalog-card > button:first-child { flex: 1; }
+.program-catalog-card .font-display { font-size: 23px; white-space: normal; line-height: 1.3; margin-top: 10px; letter-spacing: -.7px; }
+.program-subtitle { font-size: 12px; line-height: 1.7; color: var(--c-muted); margin: 10px 0 24px; }
+.program-progress-track { height: 4px; background: var(--c-elevated); border-radius: 5px; margin: 10px 0; overflow: hidden; }
+.program-progress-track > div { height: 100%; background: var(--c-brand); }
+.program-metadata { display: block; font-size: 10px; color: var(--c-faint); margin-bottom: 10px; }
+.program-catalog-card > button:last-child { padding: 13px; }
+.active-program-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.active-program-layout > div { padding: 26px; border: 1px solid var(--c-line); border-radius: 20px; background: var(--c-surface); }
+.active-program-layout > div:first-child > p { font-size: 22px; margin: 22px 0; }
+@media (max-width: 1100px) {
+  .calendar-layout { grid-template-columns: minmax(0, 1fr); }
+  .settings-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .journal-page-header { flex-direction: column; gap: 0; padding-bottom: 26px; }
+  .journal-header-action { margin-top: 16px; }
+  .library-grid, .program-catalog, .stats-layout, .active-program-layout { grid-template-columns: minmax(0, 1fr); }
+  .journal-shell .stat-tile { padding: 18px; }
+  .journal-shell .history-tabs, .journal-shell .classes-tabs { width: 100%; min-width: 0; }
+  .history-tabs button, .classes-tabs button { padding: 8px 12px; }
+  .journal-empty { padding: 30px 20px; }
+  .recent-list > div > div { display: grid; grid-template-columns: 58px minmax(0, 1fr); padding: 16px; gap: 12px; }
+  .recent-list a > p:first-child { white-space: normal; }
+  .recent-list button { grid-column: 2; justify-self: start; }
+  .calendar-agenda { padding: 16px; }
+}
+
 /* Journal styling is opt-in at the route shell. Workout screens retain all
    original tokens, spacing, typography and timer styles below. */
 .journal-shell {

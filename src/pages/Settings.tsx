@@ -7,17 +7,18 @@ import { BASE_THEMES } from '../utils/theme'
 import { FOG_PROGRAMS, flattenFogProgram } from '../data/fogPrograms'
 import { signOut } from 'firebase/auth'
 import { auth } from '../lib/firebase'
+import { JournalHeader } from '../components/JournalHeader'
 
 // ── Building blocks ────────────────────────────────────────────────────────────
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mb-6">
+    <section className="settings-group mb-6">
       <p className="text-[11px] font-bold font-body text-faint uppercase tracking-wider mb-2 px-1">{title}</p>
       <div className="bg-surface border border-line rounded-panel divide-y divide-line overflow-hidden">
         {children}
       </div>
-    </div>
+    </section>
   )
 }
 
@@ -75,13 +76,11 @@ export function Settings() {
   }
 
   return (
-    <div className="bg-bg px-[18px] pt-safe">
-      <div className="pt-[26px] pb-5">
-        <h1 className="font-display text-[26px] font-bold text-ink -tracking-wide">Settings</h1>
-      </div>
+    <div className="settings-page bg-bg px-[18px] pt-safe">
+      <JournalHeader eyebrow="MAKE IT YOURS" title="Your setup" description="The little details that make training work for you." />
 
-      <div className="pb-8">
-        <Group title="Preferences">
+      <div className="settings-layout pb-8">
+        <Group title="01 / Training preferences">
           <Row label="Weight unit" sub="Used for all exercises">
             <Segment options={['kg', 'lbs'] as const} value={prefs.weightUnit} onChange={v => update({ weightUnit: v })} />
           </Row>
@@ -99,11 +98,14 @@ export function Settings() {
               ))}
             </div>
           </div>
+        </Group>
+        <Group title="02 / Look & feel">
           <Row label="Dark mode" sub="Switch between light and dark theme">
             <button
               onClick={() => update({ darkMode: !prefs.darkMode })}
               className={`relative w-12 h-6 rounded-full transition-colors shrink-0 ${prefs.darkMode ? 'bg-brand' : 'bg-line'}`}
               aria-label="Toggle dark mode"
+              role="switch" aria-checked={prefs.darkMode}
             >
               <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-surface rounded-full shadow transition-transform ${prefs.darkMode ? 'translate-x-6' : 'translate-x-0'}`} />
             </button>
@@ -129,7 +131,7 @@ export function Settings() {
           </div>
         </Group>
 
-        <Group title="Data">
+        <Group title="03 / Your data">
           <Row label="Export data" sub="Download all sessions as CSV">
             <button onClick={handleExport}
               className="px-4 py-2 rounded-control bg-elevated hover:bg-line text-ink text-sm font-semibold transition-colors shrink-0">
@@ -138,7 +140,7 @@ export function Settings() {
           </Row>
         </Group>
 
-        <Group title="Programs">
+        <Group title="04 / Program progress">
           <div className="px-4 py-3.5">
             <p className="text-ink text-sm font-medium mb-0.5">Reset progress</p>
             <p className="text-faint text-xs mb-3">Sets a program back to session 1 — this can't be undone.</p>
@@ -185,7 +187,7 @@ export function Settings() {
           </div>
         </Group>
 
-        <Group title="Account">
+        <Group title="05 / Account">
           <Row label={user ? (user.email ?? 'Signed in') : 'Not signed in'} sub={user ? 'Synced to the cloud' : 'Sign in to sync your training'}>
             {user ? (
               <button onClick={async () => { await signOut(auth); navigate('/login') }}

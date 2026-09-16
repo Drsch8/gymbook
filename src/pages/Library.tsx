@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { EXERCISES, getExerciseById } from '../data/exercises'
 import { getSessions } from '../db'
 import { usePreferences } from '../hooks/usePreferences'
+import { JournalHeader, JournalEmpty } from '../components/JournalHeader'
 import type { Exercise, MuscleGroup, Session, WeightUnit } from '../types'
 
 const LBS = 2.20462
@@ -26,46 +27,47 @@ function fmtDate(ymd: string) {
 export function Library() {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('all')
 
   const grouped = useMemo(() => {
     const q = query.toLowerCase().trim()
-    const list = q ? EXERCISES.filter(e => e.name.toLowerCase().includes(q)) : EXERCISES
+    const list = EXERCISES.filter(e => (!q || e.name.toLowerCase().includes(q)) && (category === 'all' || e.category === category))
     const map: Record<string, Exercise[]> = {}
     for (const e of list) {
       const key = e.muscleGroups[0] ?? 'full_body'
       ;(map[key] ??= []).push(e)
     }
     return map
-  }, [query])
+  }, [query, category])
 
   const keys = Object.keys(grouped) as MuscleGroup[]
 
   return (
-    <div className="bg-bg px-[18px] pt-safe min-h-full">
-      <div className="pt-[26px] pb-4">
-        <h1 className="font-display text-[26px] font-bold text-ink -tracking-wide">Library</h1>
-      </div>
+    <div className="library-page bg-bg px-[18px] pt-safe min-h-full">
+      <JournalHeader eyebrow="MOVE WITH PURPOSE" title="Exercise library" description="Find your next move. Explore exercises by muscle group and training style." />
 
       <div className="relative mb-4">
         <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-faint pointer-events-none"
           fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
         </svg>
-        <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search exercises…"
+        <input aria-label="Search exercises" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search exercises…"
           style={{ fontSize: '16px' }}
           className="w-full bg-surface border border-line rounded-card pl-9 pr-4 py-2.5 text-sm text-ink placeholder-faint focus:outline-none focus:border-brand transition-colors" />
       </div>
 
-      <div className="pb-8 space-y-5">
-        {keys.length === 0 && <p className="text-center text-faint text-sm py-8">No exercises match.</p>}
+      <div className="journal-filters" aria-label="Training style">{[['all', 'All exercises'], ...Object.entries(CATEGORY_LABEL)].map(([id, label]) => <button key={id} aria-pressed={category === id} onClick={() => setCategory(id)}>{label}</button>)}</div>
+      <p className="journal-result-count">{Object.values(grouped).reduce((n, items) => n + items.length, 0)} exercises · {keys.length} muscle groups</p>
+      <div className="library-grid pb-8">
+        {keys.length === 0 && <JournalEmpty title="No matching moves" description="Try another exercise name or training style." action={<button onClick={() => { setQuery(''); setCategory('all') }}>Clear filters</button>} />}
         {keys.map(key => (
           <div key={key}>
-            <p className="text-[11px] font-bold font-body text-faint uppercase tracking-wider mb-2 px-1">{MUSCLE_LABEL[key]}</p>
+            <div className="library-group-heading"><h2>{MUSCLE_LABEL[key]}</h2><span>{grouped[key].length} exercises</span></div>
             <div className="bg-surface border border-line rounded-panel divide-y divide-line overflow-hidden">
               {grouped[key].map(ex => (
                 <button key={ex.id} onClick={() => navigate(`/library/${ex.id}`)}
                   className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-elevated transition-colors">
-                  <div className="min-w-0">
+                  <span className="exercise-monogram" aria-hidden="true">{ex.name.slice(0, 2).toUpperCase()}</span><div className="min-w-0 flex-1">
                     <p className="text-sm font-medium text-ink truncate">{ex.name}</p>
                     <p className="text-[11px] text-faint">{CATEGORY_LABEL[ex.category]}</p>
                   </div>

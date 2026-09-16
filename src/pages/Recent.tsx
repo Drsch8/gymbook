@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useNavigate } from 'react-router-dom'
 import { getSessions } from '../db'
 import { nanoid } from '../utils/nanoid'
+import { JournalHeader, JournalEmpty } from '../components/JournalHeader'
 import type { Session, SessionExercise } from '../types'
 
 function formatDate(iso: string) {
@@ -32,23 +33,21 @@ export function Recent() {
   const sessions = useLiveQuery(() => getSessions(100), []) ?? []
 
   return (
-    <div className="bg-bg px-[18px] pt-safe">
-      <div className="pt-[26px] pb-6">
-        <h1 className="font-display text-[26px] font-bold text-ink -tracking-wide">Recent</h1>
-        <p className="text-muted mt-1 text-sm">Your training history</p>
-      </div>
+    <div className="recent-page bg-bg px-[18px] pt-safe">
+      <JournalHeader eyebrow="THE WORK YOU PUT IN" title="Training journal" description="Every session is another step forward. Look back, or go again." action={<Link className="journal-header-action" to="/history">View calendar ↗</Link>} />
 
       {sessions.length === 0 && (
-        <p className="text-center text-faint text-sm mt-8">No sessions yet.</p>
+        <JournalEmpty title="Your first chapter awaits" description="Completed sessions will appear here, ready to revisit." action={<Link to="/classes">Explore classes ↗</Link>} />
       )}
 
-      <div className="space-y-2 pb-8">
+      <div className="recent-list pb-8">
         {sessions.map(session => {
           const completedSets = session.exercises.reduce((n, e) => n + e.sets.filter(s => s.completed).length, 0)
           const dur = formatDuration(session)
           return (
             <div key={session.id} className="bg-surface border border-line rounded-panel overflow-hidden hover:border-faint transition-colors">
               <div className="flex items-start gap-2 px-4 pt-3 pb-3">
+                <div className="session-date" aria-hidden="true"><span>{new Date(session.startedAt).toLocaleDateString(undefined, { month: 'short' })}</span><strong>{new Date(session.startedAt).getDate()}</strong></div>
                 <Link to={`/session/${session.id}`} className="flex-1 min-w-0">
                   <p className="text-ink font-semibold text-sm truncate">
                     {session.name ? `${formatDate(session.startedAt)}, ${session.name}` : formatDate(session.startedAt)}
