@@ -46,18 +46,24 @@ const tabs = [
   },
 ]
 
-export function AppNav() {
+export function AppNav({ journal = false }: { journal?: boolean }) {
+  const visibleTabs = journal ? [tabs[0], {
+    to: '/classes', label: 'Classes',
+    icon: <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} className={ICON}><path strokeLinecap="round" strokeLinejoin="round" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg>,
+  }, ...tabs.slice(1)] : tabs
   return (
     <nav
-      className="shrink-0 bg-surface border-t border-line pb-safe
+      aria-label="Main navigation"
+      className="app-nav shrink-0 bg-surface border-t border-line pb-safe
                  md:order-first md:w-[230px] md:flex md:flex-col md:border-t-0 md:border-r md:pb-0 md:pt-safe"
     >
       <div className="hidden md:block px-5 pt-6 pb-5">
-        <p className="font-display text-[19px] font-bold text-ink -tracking-wide">GymBook</p>
+        <p className="nav-brand font-display text-[19px] font-bold text-ink -tracking-wide">{journal && <span className="brand-mark" aria-hidden="true">g.</span>}GymBook</p>
+        {journal && <p className="nav-caption">YOUR TRAINING JOURNAL</p>}
       </div>
 
       <div className="flex md:flex-col md:gap-0.5 md:px-3">
-        {tabs.map(tab => (
+        {visibleTabs.map(tab => (
           <NavLink
             key={tab.to}
             to={tab.to}
@@ -78,6 +84,7 @@ export function AppNav() {
           </NavLink>
         ))}
       </div>
+      {journal && <div className="nav-footer"><span className="journal-eyebrow">ONE SESSION AT A TIME</span><p>Build a stronger<br />everyday.</p><NavLink to="/library">Exercise library <span aria-hidden="true">↗</span></NavLink></div>}
     </nav>
   )
 }

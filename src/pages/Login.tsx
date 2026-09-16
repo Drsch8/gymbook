@@ -74,10 +74,12 @@ export function Login() {
   const title = mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Send link'
 
   return (
-    <div className="dark min-h-screen bg-bg flex flex-col px-6 pt-safe">
-      <div className="w-full max-w-sm mx-auto flex-1 flex flex-col justify-center pb-16 pt-24">
-        <h1 className="font-display text-[26px] font-bold text-ink -tracking-wide mb-1">GymBook</h1>
-        <p className="text-muted text-[13px] mb-9">Sign in to sync your training.</p>
+    <div className="login-page min-h-screen bg-bg flex flex-col px-6 pt-safe">
+      <div className="login-story"><div className="nav-brand"><span className="brand-mark" aria-hidden="true">g.</span>GymBook</div><div><span className="journal-eyebrow">YOUR TRAINING JOURNAL</span><h2>Stronger,{' '}<br />one session{' '}<br />at a time.</h2><p>A place for your plans, your progress,<br />and every rep along the way.</p></div><span className="journal-eyebrow">SHOW UP. BUILD ON IT. REPEAT.</span></div>
+      <div className="login-form w-full max-w-sm mx-auto flex-1 flex flex-col justify-center pb-16 pt-24">
+        <p className="journal-eyebrow mb-3">LET’S KEEP MOVING</p>
+        <h1 className="font-display text-[26px] font-bold text-ink -tracking-wide mb-1">{mode === 'signup' ? 'Your story starts here.' : mode === 'reset' ? 'A fresh start.' : mode === 'verify' ? 'Check your inbox.' : 'Welcome back.'}</h1>
+        <p className="text-muted text-[13px] mb-9">{mode === 'reset' ? 'We’ll send you a link to reset your password.' : mode === 'signup' ? 'Create an account to keep your training in sync.' : mode === 'verify' ? 'Verify your email to start your training journal.' : 'Sign in to sync your training.'}</p>
 
         {mode === 'verify' || resetSent ? (
           <div className="bg-surface border border-line rounded-panel p-6">
@@ -97,9 +99,9 @@ export function Login() {
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
-              <label className={LABEL}>Email</label>
+              <label htmlFor="login-email" className={LABEL}>Email</label>
               <input
-                type="email" value={email} onChange={e => setEmail(e.target.value)}
+                id="login-email" autoComplete="email" type="email" value={email} onChange={e => setEmail(e.target.value)}
                 placeholder="you@domain.com" required autoCapitalize="none" autoCorrect="off"
                 style={{ fontSize: '16px' }} className={FIELD}
               />
@@ -107,10 +109,10 @@ export function Login() {
 
             {mode !== 'reset' && (
               <div>
-                <label className={LABEL}>Password</label>
+                <label htmlFor="login-password" className={LABEL}>Password</label>
                 <div className="relative">
                   <input
-                    type={showPassword ? 'text' : 'password'} value={password}
+                    id="login-password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} type={showPassword ? 'text' : 'password'} value={password}
                     onChange={e => setPassword(e.target.value)} placeholder="••••••••" required
                     style={{ fontSize: '16px' }} className={`${FIELD} pr-12`}
                   />

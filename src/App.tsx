@@ -26,6 +26,8 @@ export function App() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const showNav = SHELL_ROUTES.includes(pathname) || pathname.startsWith('/session/')
+  // Keep the established workout and exercise screens outside the new design.
+  const journalShell = SHELL_ROUTES.includes(pathname) || pathname === '/login'
   const syncedRef = useRef(false)
   const firstAuthRef = useRef(true)
   const [authReady, setAuthReady] = useState(false)
@@ -157,11 +159,11 @@ export function App() {
   }
 
   return (
-    <div className="h-dvh flex flex-col md:flex-row bg-bg font-sans">
+    <div className={`h-dvh flex flex-col md:flex-row bg-bg font-sans ${journalShell ? 'journal-shell' : ''}`}>
       <main className="flex-1 min-h-0 overflow-y-auto">
         {/* Phone-width column, centred once the viewport outgrows it, so the
             layout stays legible on desktop instead of stretching edge to edge. */}
-        <div className="mx-auto w-full max-w-[680px]">
+        <div className={`mx-auto w-full max-w-[680px] ${journalShell ? 'journal-content' : ''}`}>
         <Routes>
           <Route path="/login" element={<Login />} />
           {authed && <>
@@ -179,7 +181,7 @@ export function App() {
         </Routes>
         </div>
       </main>
-      {showNav && authed && <AppNav />}
+      {showNav && authed && <AppNav journal={journalShell} />}
       {wellDone && (
         <div className={`fixed inset-0 z-[300] flex items-center justify-center bg-fmbg transition-opacity duration-500 pointer-events-none ${wellDoneShown ? 'opacity-100' : 'opacity-0'}`}>
           <div className="text-center animate-scaleIn">

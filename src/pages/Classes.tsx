@@ -354,7 +354,7 @@ export function Classes() {
   return (
     <div className="flex flex-col min-h-screen bg-bg px-[18px] pt-safe">
       <div className="pt-[26px] pb-5 flex items-start justify-between">
-        <h1 className="font-display font-bold text-[26px] text-ink -tracking-wide">Classes</h1>
+        <div><p className="journal-eyebrow mb-2">STRUCTURE FOR YOUR NEXT STEP</p><h1 className="font-display font-bold text-[26px] text-ink -tracking-wide">Classes</h1><p className="text-sm text-muted mt-2">Follow a plan. Find your momentum.</p></div>
         <button onClick={() => setShowMethods(true)} className="text-[13px] font-semibold text-klass">
           ? Methods
         </button>

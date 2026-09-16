@@ -2,6 +2,115 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Journal styling is opt-in at the route shell. Workout screens retain all
+   original tokens, spacing, typography and timer styles below. */
+.journal-shell {
+  --c-bg: #f6f5f0;
+  --c-surface: #fffefa;
+  --c-elevated: #eeede6;
+  --c-line: #ddded4;
+  --c-ink: #252d28;
+  --c-muted: #626c63;
+  --c-faint: #70786e;
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+.dark .journal-shell {
+  --c-bg: #1d2420;
+  --c-surface: #252e28;
+  --c-elevated: #303a32;
+  --c-line: #435045;
+  --c-ink: #f1f2e9;
+  --c-muted: #bac3b6;
+  --c-faint: #a1ad9e;
+}
+.journal-shell .journal-content { max-width: 1000px; padding: 20px 28px 40px; }
+.journal-shell .font-display { font-family: 'Manrope', system-ui, sans-serif; }
+.journal-shell h1 { font-size: clamp(28px, 3vw, 40px); line-height: 1.2; letter-spacing: -1.5px; font-weight: 800; }
+.journal-shell .rounded-panel { border-radius: 20px; }
+.journal-shell .rounded-card { border-radius: 12px; }
+.journal-shell .rounded-control { border-radius: 8px; }
+.journal-shell button, .journal-shell a { transition: background-color 160ms, color 160ms, box-shadow 160ms; }
+.journal-shell button:focus-visible, .journal-shell a:focus-visible, .journal-shell input:focus-visible {
+  outline: 3px solid var(--c-brand); outline-offset: 4px;
+}
+.journal-shell button:not(:disabled):hover { filter: brightness(.96); }
+.journal-shell button:disabled { cursor: not-allowed; }
+.journal-shell .app-nav { width: 248px; }
+.journal-shell .app-nav > div:first-child { padding: 38px 26px 48px; }
+.nav-brand { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 800; letter-spacing: -1px; }
+.brand-mark { display: inline-flex; align-items: center; justify-content: center; background: #dce9b8; color: #283828; width: 38px; height: 38px; border-radius: 12px; font-size: 28px; font-weight: 800; padding-bottom: 5px; }
+.nav-caption { font-size: 8px; letter-spacing: 1.8px; color: var(--c-faint); margin: 14px 0 0 2px; }
+.journal-shell .app-nav a[aria-current='page'] { background: var(--c-ink); color: var(--c-bg); }
+.journal-shell .app-nav > div:nth-child(2) { gap: 7px; padding: 0 18px; }
+.journal-shell .app-nav > div:nth-child(2) a { padding: 14px 16px; }
+.nav-footer { margin: auto 26px 30px; padding-top: 32px; }
+.journal-eyebrow { font-size: 9px; font-weight: 800; letter-spacing: 1.7px; color: var(--c-muted); }
+.nav-footer p { font-size: 25px; letter-spacing: -1px; line-height: 1.3; font-weight: 700; margin: 12px 0 28px; }
+.nav-footer a { display: flex; justify-content: space-between; border-top: 1px solid var(--c-line); padding-top: 20px; color: var(--c-muted); font-size: 12px; }
+.home-intro { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--c-muted); }
+.home-page h1 { max-width: 520px; }
+.home-page > div > div:first-child { margin-bottom: 32px; }
+.activity-panel { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 20px; padding: 24px; margin-bottom: 32px; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+.section-heading h2 { font-size: 20px; font-weight: 800; letter-spacing: -.6px; }
+.section-heading button { font-size: 11px; color: var(--c-muted); }
+.activity-panel .section-heading h2 { margin-top: 5px; }
+.activity-panel .h-11 { height: 66px; border-radius: 8px; }
+.activity-summary { border-top: 1px solid var(--c-line); margin-top: 18px; padding-top: 16px; display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: var(--c-muted); }
+.activity-summary strong { font-size: 18px; color: var(--c-ink); margin-right: 5px; }
+.next-heading { margin-bottom: 16px; }
+.home-page .rounded-panel { padding: 26px; }
+.start-card { position: relative; overflow: hidden; }
+.start-card > :not(.training-art) { position: relative; z-index: 1; }
+.start-card .start-title { font-size: 28px; letter-spacing: -1px; margin: 12px 0 10px; max-width: 70%; }
+.start-card > p.text-muted { max-width: 70%; line-height: 1.7; margin-bottom: 26px; }
+.training-art { position: absolute; right: -25px; top: 10px; width: 170px; height: 175px; transform: rotate(-24deg); opacity: .6; pointer-events: none; }
+.training-art span { position: absolute; border: 18px solid var(--c-line); border-radius: 50%; width: 100px; height: 140px; right: 30px; }
+.training-art span:nth-child(2) { right: 8px; }
+.training-art span:nth-child(3) { right: -14px; }
+.training-art b { display: none; }
+.home-links { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.home-links button { text-align: left; padding: 22px; border: 1px solid var(--c-line); border-radius: 16px; }
+.home-links strong { display: flex; justify-content: space-between; font-size: 16px; margin: 12px 0 8px; gap: 10px; }
+.home-links button > span:last-child { color: var(--c-muted); font-size: 11px; }
+.journal-shell:has(.login-page) .journal-content { max-width: 1200px; padding: 32px; }
+.login-page { display: grid; grid-template-columns: 1.1fr 1fr; gap: 54px; padding: 0; min-height: calc(100dvh - 64px); }
+.login-story { background: #dce9b8; color: #283828; border-radius: 28px; padding: 42px; display: flex; flex-direction: column; justify-content: space-between; min-height: 640px; overflow: hidden; }
+.login-story .brand-mark { background: #283828; color: #dce9b8; }
+.login-story .journal-eyebrow { color: #46563d; }
+.login-story h2 { font-size: clamp(42px, 4.8vw, 68px); font-weight: 800; line-height: 1.05; letter-spacing: -3px; margin: 24px 0; }
+.login-story p { font-size: 14px; line-height: 1.8; }
+.login-form { padding: 48px 12px; }
+.journal-shell .login-form h1 { font-size: 30px; }
+@media (max-width: 1000px) {
+  .journal-shell .journal-content { padding: 12px 10px 28px; }
+  .journal-shell .app-nav { width: 210px; }
+  .login-page { gap: 28px; }
+  .login-story { padding: 30px; }
+}
+@media (max-width: 767px) {
+  .journal-shell .journal-content { padding: 0 2px 24px; }
+  .journal-shell .app-nav { width: 100%; }
+  .journal-shell .app-nav > div:nth-child(2) { padding: 7px 8px; gap: 3px; }
+  .journal-shell .app-nav > div:nth-child(2) a { padding: 9px 2px; border-radius: 12px; font-size: 8px; letter-spacing: .3px; gap: 5px; }
+  .nav-footer { display: none; }
+  .journal-shell h1 { font-size: 30px; }
+  .activity-panel { padding: 18px; margin-bottom: 25px; }
+  .activity-panel .h-11 { height: 52px; }
+  .home-page .rounded-panel { padding: 22px; }
+  .home-links { gap: 10px; }
+  .home-links button { padding: 16px; }
+  .home-links strong { font-size: 14px; }
+  .home-links .journal-eyebrow { font-size: 8px; letter-spacing: .8px; }
+  .journal-shell:has(.login-page) .journal-content { padding: 16px; }
+  .login-page { display: flex; gap: 0; }
+  .login-story { min-height: auto; padding: 24px; border-radius: 22px; gap: 30px; }
+  .login-story h2 { font-size: 40px; letter-spacing: -2px; margin: 12px 0; }
+  .login-story h2 br { display: none; }
+  .login-story > .journal-eyebrow, .login-story p { display: none; }
+  .login-form { padding: 36px 8px; }
+}
+
 /* ── "Instrument Panel" design tokens ──────────────────────────────────────
    Metallic neutral ramp + semantic accents in oklch. Light on :root, dark
    under .dark. Consumed via Tailwind aliases (bg, surface, ink, brand…).

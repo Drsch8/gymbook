@@ -143,7 +143,7 @@ export function Home() {
   const draftClassSession = draftClassFlat[draftSessionIndex]
 
   return (
-    <div className="min-h-full flex flex-col bg-bg px-[18px] pt-safe">
+    <div className="home-page min-h-full flex flex-col bg-bg px-[18px] pt-safe">
       <div className="pt-[26px] pb-6">
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
@@ -153,8 +153,9 @@ export function Home() {
             <h1 className="font-display font-bold text-[22px] text-ink -tracking-wide">
               {draft
                 ? (draftClassProgram ? draftClassProgram.name.replace(/ Program$/, '') : (draft.displayName ?? 'Free Training'))
-                : (trainedToday ? 'Trained today' : activeProgram ? 'Next session' : 'Get started')}
+                : (trainedToday ? 'Good work. Keep going.' : activeProgram ? 'Ready for your next chapter?' : 'Make time for stronger.')}
             </h1>
+            <p className="home-intro">{draft ? 'Pick up where you left off. Every set counts.' : 'Your training, your pace. Let’s make today count.'}</p>
           </div>
           {/* Always reachable, even mid-workout — Classes was previously only
               linkable from the empty state, so once a session (or a program)
@@ -167,8 +168,13 @@ export function Home() {
           </button>
         </div>
 
-        <Rail days={railDays} onSelect={() => navigate('/history')} />
-        <p className="text-center text-[10.5px] text-faint mb-5">← scrub through your history and plan</p>
+        <div className="activity-panel">
+          <div className="section-heading"><div><span className="journal-eyebrow">SHOWING UP ADDS UP</span><h2>Your rhythm</h2></div><button onClick={() => navigate('/history')}>Calendar ↗</button></div>
+          <Rail days={railDays} onSelect={() => navigate('/history')} />
+          <div className="activity-summary"><span><strong>{doneThisWeek}</strong> session{doneThisWeek !== 1 ? 's' : ''} this week</span><span>{weeklyTarget ? `Weekly goal · ${weeklyTarget}` : 'One day at a time'}</span></div>
+        </div>
+
+        <div className="section-heading next-heading"><h2>{draft ? 'Keep the momentum' : 'Up next'}</h2><span className="journal-eyebrow">YOUR TRAINING</span></div>
 
         {/* ── In-progress draft ─────────────────────────────────────────── */}
         {draft && (
@@ -246,8 +252,10 @@ export function Home() {
 
         {/* ── Nothing started yet ─────────────────────────────────────────── */}
         {!draft && !activeProgram && (
-          <div className="bg-surface border border-line rounded-panel p-[18px] mb-3.5">
-            <p className="text-[15px] font-semibold text-ink mb-1">Choose a program</p>
+          <div className="start-card bg-surface border border-line rounded-panel p-[18px] mb-3.5">
+            <div className="training-art" aria-hidden="true"><span /><span /><span /><b>01 / BEGIN</b></div>
+            <span className="journal-eyebrow">A LITTLE STRUCTURE. A LOT OF PROGRESS.</span>
+            <p className="start-title text-[15px] font-semibold text-ink mb-1">Find your starting point.</p>
             <p className="text-[13px] text-muted mb-4">Structured classes with guided timers, or log a free session.</p>
             <button onClick={() => navigate('/classes')} className="w-full h-12 rounded-card bg-brand text-brand-ink font-bold text-[14.5px] mb-2">
               Browse Classes
@@ -270,6 +278,10 @@ export function Home() {
             or start free training →
           </button>
         )}
+        <div className="home-links">
+          <button onClick={() => navigate('/statistics')}><span className="journal-eyebrow">THE BIGGER PICTURE</span><strong>See your progress <span aria-hidden="true">↗</span></strong><span>Small efforts. Lasting results.</span></button>
+          <button onClick={() => navigate('/library')}><span className="journal-eyebrow">MOVE WITH PURPOSE</span><strong>Exercise library <span aria-hidden="true">↗</span></strong><span>Get to know your next move.</span></button>
+        </div>
       </div>
     </div>
   )
