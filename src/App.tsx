@@ -13,6 +13,7 @@ import { Settings } from './pages/Settings'
 import { Library, ExerciseDetail } from './pages/Library'
 import { Login } from './pages/Login'
 import { auth } from './lib/firebase'
+import { SetupRoutes } from './setups/SetupRoutes'
 import { syncFromFirebase } from './db'
 
 const SHELL_ROUTES = ['/', '/classes', '/recent', '/history', '/statistics', '/settings', '/library']
@@ -93,7 +94,7 @@ export function App() {
         // Keep local data on sign-out — it belongs to the last signed-in user
         // and is merged back to the cloud on next login. Wiping here destroyed
         // any session whose cloud write hadn't completed yet.
-        if (pathname !== '/login') navigate('/login')
+        if (pathname !== '/login' && !pathname.startsWith('/setups')) navigate('/login')
       }
     })
     return unsubscribe
@@ -151,6 +152,9 @@ export function App() {
     document.addEventListener('visibilitychange', handleVisibility)
     return () => document.removeEventListener('visibilitychange', handleVisibility)
   }, [])
+
+  // Demo setups run on in-memory data, so they need no sign-in.
+  if (pathname.startsWith('/setups')) return <SetupRoutes />
 
   if (!authReady) {
     return <div className="min-h-screen bg-bg" />

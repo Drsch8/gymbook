@@ -54,7 +54,7 @@ export function RestTimer({ defaultSeconds, lastCompleted }: Props) {
               ? low ? 'text-danger' : 'text-fmbg'
               : 'text-faint'
           }`}>
-            {live ? `${pad(mins)}:${pad(secs)}` : (defaultSeconds >= 60 ? `${defaultSeconds / 60}:${pad(defaultSeconds % 60)}` : `0:${pad(defaultSeconds)}`)}
+            {live ? `${pad(mins)}:${pad(secs)}` : `${Math.floor(defaultSeconds / 60)}:${pad(defaultSeconds % 60)}`}
           </span>
         </div>
       </div>
